@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Arizona Emergency Information Translator</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- =========================
+       MAIN APP
+  ========================== -->
+
+  <main>
+
+    <!-- HOME SCREEN -->
+    <section id="homeScreen">
+
+      <p class="eyebrow">
+        ARIZONA EMERGENCY INFORMATION
+      </p>
+
+      <h1>
+        Know what to do.<br>
+        Before it matters.
+      </h1>
+
+      <p>
+        Turn complicated emergency information into clear, local,
+        actionable instructions.
+      </p>
+
+      <label for="zipCode">
+        Where are you?
+      </label>
+
+      <input
+        id="zipCode"
+        type="text"
+        placeholder="Enter your Arizona ZIP code"
+        inputmode="numeric"
+        maxlength="5"
+        autocomplete="postal-code"
+      >
+
+      <label for="emergency">
+        What's happening?
+      </label>
+
+      <select id="emergency">
+        <option value="">
+          Select Emergency
+        </option>
+
+        <option value="wildfire">
+          🔥 Wildfire / Fire Weather
+        </option>
+
+        <option value="heat">
+          ☀️ Extreme Heat
+        </option>
+
+        <option value="flood">
+          🌧️ Flooding
+        </option>
+
+        <option value="dust">
+          🌪️ Dust Storm
+        </option>
+      </select>
+
+      <button id="getBriefBtn" type="button">
+        Get My Emergency Brief
+      </button>
+
+    </section>
+
+
+    <!-- =========================
+         ALERT SCREEN
+    ========================== -->
+
+    <section id="alertScreen" hidden>
+
+      <!-- TOP NAVIGATION -->
+
+      <button
+        id="backBtn"
+        class="back-button"
+        type="button"
+      >
+        ← Back
+      </button>
+
+
+      <!-- ACTION BUTTONS -->
+
+      <div class="actions">
+
+        <button
+          id="speakBtn"
+          type="button"
+        >
+          🔊 Listen
+        </button>
+
+
+        <button
+          id="languageToggle"
+          class="language-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="langPicker"
+        >
+          🌎 Language
+        </button>
+
+
+        <button
+          id="accessibleBtn"
+          type="button"
+          data-a11y-toggle
+          aria-expanded="false"
+          aria-controls="a11yPanel"
+        >
+          ♿ Reading options
+        </button>
+
+
+        <button
+          id="saveBtn"
+          type="button"
+        >
+          📥 Save Offline
+        </button>
+
+      </div>
+
+
+      <!-- =========================
+           ALERT CONTENT
+      ========================== -->
+
+      <div
+        id="alertContent"
+        aria-live="polite"
+      ></div>
+
+
+      <!-- =========================
+           PERSONALIZED PLAN
+      ========================== -->
+
+      <section
+        id="situationSection"
+        class="card"
+        hidden
+      >
+
+        <h2>
+          YOUR PERSONAL PLAN
+        </h2>
+
+        <p
+          style="
+            margin: 0 0 14px;
+            color: var(--muted);
+            font-size: 15px;
+          "
+        >
+          Describe your situation and get advice specific to you.
+        </p>
+
+        <label for="situationInput">
+          What's your situation?
+        </label>
+
+        <textarea
+          id="situationInput"
+          rows="3"
+          placeholder="Example: I have 2 kids and no car. My elderly mother is with me."
+        ></textarea>
+
+        <button
+          id="adviceBtn"
+          type="button"
+          style="margin-top: 12px;"
+        >
+          Get My Personalized Plan
+        </button>
+
+        <div id="adviceResult"></div>
+
+      </section>
+
+    </section>
+
+  </main>
+
+
+  <!-- =====================================================
+       LANGUAGE SIDEBAR
+  ====================================================== -->
+
+  <aside
+    id="langPicker"
+    class="side-panel language-picker"
+    hidden
+    aria-label="Choose language"
+    aria-hidden="true"
+  >
+
+    <div class="side-panel-header">
+
+      <div>
+
+        <p class="eyebrow">
+          TRANSLATION
+        </p>
+
+        <h2>
+          Choose your language
+        </h2>
+
+      </div>
+
+
+      <button
+        id="closeLanguages"
+        class="close-panel"
+        type="button"
+        aria-label="Close language picker"
+      >
+        ×
+      </button>
+
+    </div>
+
+
+    <label
+      class="sr-only"
+      for="languageSearch"
+    >
+      Search languages
+    </label>
+
+
+    <input
+      id="languageSearch"
+      type="search"
+      placeholder="Search languages..."
+      autocomplete="off"
+    >
+
+
+    <div
+      id="languageList"
+      class="language-list"
+    ></div>
+
+
+    <p
+      id="translationNotice"
+      class="translation-notice"
+      role="status"
+      aria-live="polite"
+    ></p>
+
+  </aside>
+
+
+  <!-- =====================================================
+       READING OPTIONS SIDEBAR
+  ====================================================== -->
+
+  <aside
+    id="a11yPanel"
+    class="side-panel a11y-panel"
+    hidden
+    aria-label="Reading options"
+    aria-hidden="true"
+  >
+
+    <div class="side-panel-header">
+
+      <div>
+
+        <p class="eyebrow">
+          ACCESSIBILITY
+        </p>
+
+        <h2>
+          Choose a reading mode
+        </h2>
+
+      </div>
+
+
+      <button
+        id="a11yCloseBtn"
+        class="close-panel"
+        type="button"
+        aria-label="Close reading options"
+      >
+        ×
+      </button>
+
+    </div>
+
+
+    <div
+      class="a11y-options"
+      role="group"
+      aria-label="Reading modes"
+    >
+
+      <button
+        class="a11y-btn"
+        type="button"
+        data-a11y-mode="dyslexia"
+      >
+        📖 Dyslexia-friendly
+      </button>
+
+
+      <button
+        class="a11y-btn"
+        type="button"
+        data-a11y-mode="colorblind"
+      >
+        🎨 Color-blind-friendly
+      </button>
+
+
+      <button
+        class="a11y-btn"
+        type="button"
+        data-a11y-mode="elderly"
+      >
+        🔎 Large print
+      </button>
+
+
+      <button
+        class="a11y-btn"
+        type="button"
+        data-a11y-mode="highcontrast"
+      >
+        ◐ High contrast
+      </button>
+
+
+      <button
+        class="a11y-btn"
+        type="button"
+        data-a11y-mode="none"
+      >
+        ↺ Reset
+      </button>
+
+    </div>
+
+
+    <p
+      id="a11yDescription"
+      class="a11y-description"
+      role="status"
+      aria-live="polite"
+    ></p>
+
+  </aside>
+
+
+  <!-- =====================================================
+       SIDEBAR OVERLAY
+  ====================================================== -->
+
+  <div
+    id="sidePanelOverlay"
+    class="side-panel-overlay"
+    hidden
+  ></div>
+
+
+  <!-- JAVASCRIPT -->
+
+  <script src="script.js"></script>
+
+</body>
+</html>
